@@ -24,6 +24,23 @@
   };
 
   const buttons = [];
+  const LEVELS = {
+    1: {
+      name: "Sandswept Court",
+      wind: 0,
+      time: 240,
+      sources: [{ x: 960, y: 300, detected: false }],
+      obelisks: [{ x: 330, y: 560, active: true }],
+      nodes: [
+        { x: 430, y: 585, charge: "", target: "+", railId: "r1", rail: null, valid: false, selected: false },
+        { x: 520, y: 585, charge: "", target: "-", railId: "r2", rail: null, valid: false, selected: false }
+      ],
+      rails: [
+        { id: "r1", x1: 390, y1: 510, x2: 390, y2: 610, occupied: false },
+        { id: "r2", x1: 560, y1: 510, x2: 560, y2: 610, occupied: false }
+      ]
+    }
+  };
   const environment = {
     clouds: [
       { x: 120, y: 105, speed: 5 },
@@ -203,6 +220,50 @@
     if (!state.runtime || state.runtime.sources.length === 0) return 0;
     const detected = state.runtime.sources.filter((source) => source.detected).length;
     return Math.round(detected / state.runtime.sources.length * 100);
+  }
+
+  function startLevel(level) {
+    if (level > state.progress.highestUnlocked) {
+      state.toast = "Complete the previous level first.";
+      state.toastTime = 2;
+      return;
+    }
+    const config = LEVELS[level];
+    if (!config) return;
+    state.level = level;
+    state.screen = "game";
+    state.player.x = 640;
+    state.player.y = 560;
+    state.runtime = {
+      time: config.time,
+      sources: config.sources.map((s) => ({ ...s })),
+      obelisks: config.obelisks.map((o) => ({ ...o }))
+    };
+    state.network.nodes = config.nodes.map((n) => ({ ...n }));
+    state.network.rails = config.rails.map((r) => ({ ...r }));
+    state.network.selectedNode = null;
+    state.sensor.angle = -Math.PI / 2;
+    state.sensor.active = 0;
+    state.sensor.lock = 0;
+    state.wind.intensity = config.wind;
+  }
+
+  function drawGame() {
+    ctx.fillStyle = "#9e7c56";
+    ctx.fillRect(0, 72, 1280, 648);
+    ctx.fillStyle = "#c1a16f";
+    ctx.fillRect(0, 620, 1280, 100);
+    ctx.fillStyle = "#17191d";
+    ctx.fillRect(780, 330, 300, 290);
+    for (const obelisk of state.runtime.obelisks) drawObelisk(obelisk);
+    for (const source of state.runtime.sources) drawHeatSource(source);
+    drawNetwork();
+    drawPlayer();
+    drawSensorAim(state.runtime.obelisks[state.sensor.active]);
+    drawWind();
+    drawHUD();
+    drawHeatMap();
+    drawChargeLegend();
   }
 
   function drawHUD() {
@@ -476,6 +537,7 @@
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (state.screen === "menu") drawMenu();
+    else if (state.screen === "game" && state.runtime) drawGame();
     else if (state.screen === "levels") {
       buttons.length = 0;
       drawLevelSelection();
