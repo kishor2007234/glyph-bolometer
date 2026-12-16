@@ -712,6 +712,7 @@
 
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    buttons.length = 0;
     if (state.screen === "menu") drawMenu();
     else if (state.screen === "game" && state.runtime) drawGame();
     else if (state.screen === "completed") {
