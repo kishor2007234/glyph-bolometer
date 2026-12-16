@@ -19,6 +19,7 @@
     network: { nodes: [], rails: [], selectedNode: null },
     sensor: { angle: -Math.PI / 2, range: 420, active: 0, lock: 0 },
     runtime: null,
+    wind: { direction: 1, intensity: 0, time: 0 },
     lastTime: performance.now()
   };
 
@@ -262,6 +263,27 @@
     return false;
   }
 
+  function updateWind(dt) {
+    state.wind.time += dt;
+    state.wind.direction = Math.sin(state.wind.time * 0.7) >= 0 ? 1 : -1;
+  }
+
+  function drawWind() {
+    if (state.wind.intensity <= 0) return;
+    ctx.save();
+    ctx.strokeStyle = "rgba(238,210,160,.5)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 12; i++) {
+      const y = 270 + i * 28;
+      const x = ((state.wind.time * (45 + state.wind.intensity * 18) + i * 110) % 1400) - 80;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + state.wind.direction * (40 + state.wind.intensity * 9), y + 4);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function detectHeat(dt) {
     if (state.screen !== "game" || !state.runtime) return;
     const origin = state.runtime.obelisks[state.sensor.active];
@@ -463,6 +485,7 @@
     state.lastTime = now;
     updatePlayer(dt);
     detectHeat(dt);
+    updateWind(dt);
     draw();
     updateAndDrawAnimation(dt);
     requestAnimationFrame(loop);
