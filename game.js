@@ -236,6 +236,7 @@
     state.player.y = 560;
     state.runtime = {
       time: config.time,
+      completed: false,
       sources: config.sources.map((s) => ({ ...s })),
       obelisks: config.obelisks.map((o) => ({ ...o }))
     };
@@ -264,6 +265,7 @@
     drawHUD();
     drawHeatMap();
     drawChargeLegend();
+    drawText("Aim at the glowing chamber. E near each node to set charges.", 640, 680, 18, "center", "#fff1bd");
   }
 
   function drawHUD() {
@@ -427,6 +429,20 @@
     state.toastTime = 2.2;
   }
 
+  function updateRuntime(dt) {
+    if (state.screen !== "game" || !state.runtime) return;
+    state.runtime.time -= dt;
+    if (state.runtime.time <= 0) {
+      state.screen = "failed";
+      state.runtime.time = 0;
+    }
+    if (checkPuzzleVictory() && !state.runtime.completed) {
+      state.screen = "completed";
+      state.runtime.completed = true;
+      core.completeLevel(state.progress, state.level);
+    }
+  }
+
   function updatePlayer(dt) {
     if (state.screen !== "game") return;
     const speed = 190 * dt;
@@ -587,6 +603,7 @@
     updatePlayer(dt);
     detectHeat(dt);
     updateWind(dt);
+    updateRuntime(dt);
     draw();
     updateAndDrawAnimation(dt);
     requestAnimationFrame(loop);
