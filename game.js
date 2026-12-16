@@ -99,6 +99,30 @@
     ctx.fillRect(1050, 430, 70, 200);
   }
 
+  function drawObelisk(obelisk) {
+    ctx.save();
+    ctx.translate(obelisk.x, obelisk.y);
+    ctx.fillStyle = "#86694c";
+    ctx.beginPath();
+    ctx.moveTo(-22, 48);
+    ctx.lineTo(-22, -42);
+    ctx.lineTo(0, -74);
+    ctx.lineTo(22, -42);
+    ctx.lineTo(22, 48);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#b18c5e";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#c6a778";
+    ctx.fillRect(-14, -34, 28, 12);
+    ctx.fillStyle = obelisk.active ? "#8ff2dd" : "#5b6c70";
+    ctx.beginPath();
+    ctx.arc(0, -40, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawPlayer() {
     const player = state.player;
     const bob = player.walking ? Math.sin(state.lastTime / 90) * 3 : 0;
