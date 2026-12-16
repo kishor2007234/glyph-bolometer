@@ -197,6 +197,24 @@
     return Math.round(detected / state.runtime.sources.length * 100);
   }
 
+  function drawChargeLegend() {
+    ctx.fillStyle = "rgba(18,24,30,.88)";
+    ctx.fillRect(1030, 90, 230, 132);
+    ctx.strokeStyle = "#806b50";
+    ctx.strokeRect(1030, 90, 230, 132);
+    drawText("NODE CHARGES", 1052, 118, 16, "left", "#d6bd86");
+    ctx.fillStyle = "#ff725e";
+    ctx.beginPath();
+    ctx.arc(1060, 155, 10, 0, Math.PI * 2);
+    ctx.fill();
+    drawText("Positive (+)", 1080, 155, 17, "left", "#fff1bd");
+    ctx.fillStyle = "#67aaff";
+    ctx.beginPath();
+    ctx.arc(1060, 190, 10, 0, Math.PI * 2);
+    ctx.fill();
+    drawText("Negative (-)", 1080, 190, 17, "left", "#fff1bd");
+  }
+
   function drawHeatMap() {
     if (!state.runtime) return;
     const percent = heatMapPercent();
