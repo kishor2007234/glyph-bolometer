@@ -191,6 +191,13 @@
     }
   }
 
+  function checkPuzzleVictory() {
+    if (!state.runtime) return false;
+    const heatComplete = heatMapPercent() === 100;
+    const networkComplete = validateNetwork();
+    return heatComplete && networkComplete;
+  }
+
   function heatMapPercent() {
     if (!state.runtime || state.runtime.sources.length === 0) return 0;
     const detected = state.runtime.sources.filter((source) => source.detected).length;
