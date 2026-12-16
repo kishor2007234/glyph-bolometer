@@ -347,7 +347,9 @@
         ? "Coordinate Tab-switched sensors; every heat source and rail must be correct."
         : state.level === 4
           ? "Counter the moving wind while mapping four heat sources."
-        : "Tab to switch sensors. Map every chamber and balance all node charges.";
+          : state.level === 5
+            ? "Final challenge: map five chambers, counter strong wind, and complete the Crown network."
+            : "Tab to switch sensors. Map every chamber and balance all node charges.";
     drawText(instruction, 640, 680, 18, "center", "#fff1bd");
   }
 
