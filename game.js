@@ -324,6 +324,8 @@
       ? "Aim at the glowing chamber. E near each node to set charges."
       : state.level === 3
         ? "Coordinate Tab-switched sensors; every heat source and rail must be correct."
+        : state.level === 4
+          ? "Counter the moving wind while mapping four heat sources."
         : "Tab to switch sensors. Map every chamber and balance all node charges.";
     drawText(instruction, 640, 680, 18, "center", "#fff1bd");
   }
@@ -435,7 +437,8 @@
       const dy = source.y - (origin.y - 35);
       const distance = Math.sqrt(dx * dx + dy * dy);
       const angleTo = Math.atan2(dy, dx);
-      let difference = Math.abs(angleTo - state.sensor.angle);
+      const windDrift = state.wind.intensity * state.wind.direction * 0.012 * Math.sin(state.wind.time * 2);
+      let difference = Math.abs(angleTo - (state.sensor.angle + windDrift));
       if (difference > Math.PI) difference = Math.PI * 2 - difference;
       if (distance <= state.sensor.range && difference < 0.12) {
         found = true;
