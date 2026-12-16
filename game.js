@@ -13,6 +13,7 @@
     keys: {},
     pointer: { x: 640, y: 360, down: false },
     hover: null,
+    player: { x: 640, y: 560, radius: 18, facing: 1, walking: false },
     lastTime: performance.now()
   };
 
@@ -96,6 +97,31 @@
     ctx.fillStyle = "#15171b";
     ctx.fillRect(170, 470, 60, 160);
     ctx.fillRect(1050, 430, 70, 200);
+  }
+
+  function drawPlayer() {
+    const player = state.player;
+    const bob = player.walking ? Math.sin(state.lastTime / 90) * 3 : 0;
+    ctx.save();
+    ctx.translate(player.x, player.y + bob);
+    ctx.scale(player.facing, 1);
+    ctx.fillStyle = "#2d4552";
+    ctx.beginPath();
+    ctx.arc(0, -20, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#b98048";
+    ctx.fillRect(-10, -8, 20, 28);
+    ctx.fillStyle = "#e0c18a";
+    ctx.fillRect(-16, 20, 10, 22);
+    ctx.fillRect(6, 20, 10, 22);
+    ctx.fillStyle = "#d4a04a";
+    ctx.fillRect(-13, -31, 26, 8);
+    ctx.restore();
+  }
+
+  function playerHitsSolid(x, y) {
+    if (x < 35 || x > 1245 || y < 300 || y > 650) return true;
+    return false;
   }
 
   function updateAndDrawAnimation(dt) {
