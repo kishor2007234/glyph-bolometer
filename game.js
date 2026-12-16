@@ -140,6 +140,24 @@
     buttons.push(rect);
   }
 
+  let audioContext = null;
+  function playTone(frequency, duration, type) {
+    if (!state.settings.sound) return;
+    try {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.frequency.value = frequency;
+      oscillator.type = type || "sine";
+      gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + duration);
+    } catch (_) {}
+  }
+
   function drawText(text, x, y, size, align, color, font) {
     ctx.save();
     ctx.fillStyle = color || "#f7e0a5";
@@ -512,6 +530,7 @@
     });
     nearestNode.rail = state.network.rails.find((rail) => rail.id === nearestNode.railId) || null;
     const valid = validateNetwork();
+    playTone(nearestNode.valid ? 620 : 180, 0.12, "triangle");
     state.toast = valid ? "All rail links valid." : (nearestNode.valid ? "Node linked correctly." : "Invalid: charge or rail mismatch.");
     state.toastTime = 2.2;
   }
@@ -522,11 +541,13 @@
     if (state.runtime.time <= 0) {
       state.screen = "failed";
       state.runtime.time = 0;
+      playTone(110, 0.45, "sawtooth");
     }
     if (checkPuzzleVictory() && !state.runtime.completed) {
       state.screen = "completed";
       state.runtime.completed = true;
       core.completeLevel(state.progress, state.level);
+      playTone(880, 0.35, "sine");
     }
   }
 
@@ -706,7 +727,18 @@
       drawPlaceholder("INSTRUCTIONS", "A / D / W / S to move, E to interact, mouse to aim");
     } else if (state.screen === "settings") {
       buttons.length = 0;
-      drawPlaceholder("SETTINGS", "Sound and Music enabled");
+      ctx.fillStyle = "#151922";
+      ctx.fillRect(0, 0, 1280, 720);
+      drawText("SETTINGS", 640, 220, 52, "center");
+      addButton(state.settings.sound ? "SOUND: ON" : "SOUND: OFF", 490, 300, 300, 58, () => {
+        state.settings.sound = !state.settings.sound;
+        core.saveSettings(state.settings);
+      });
+      addButton(state.settings.music ? "MUSIC: ON" : "MUSIC: OFF", 490, 370, 300, 58, () => {
+        state.settings.music = !state.settings.music;
+        core.saveSettings(state.settings);
+      });
+      addButton("BACK", 540, 450, 200, 58, () => setScreen("menu"));
     }
     if (state.screen !== "menu") buttons.forEach(drawButton);
   }
@@ -726,7 +758,10 @@
   });
 
   canvas.addEventListener("click", () => {
-    if (state.hover && state.hover.action) state.hover.action();
+    if (state.hover && state.hover.action) {
+      playTone(420, 0.08, "sine");
+      state.hover.action();
+    }
   });
 
   window.addEventListener("keydown", (event) => {
