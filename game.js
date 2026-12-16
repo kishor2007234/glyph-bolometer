@@ -14,6 +14,7 @@
     pointer: { x: 640, y: 360, down: false },
     hover: null,
     player: { x: 640, y: 560, radius: 18, facing: 1, walking: false },
+    network: { nodes: [], rails: [], selectedNode: null },
     lastTime: performance.now()
   };
 
@@ -121,6 +122,35 @@
     ctx.arc(0, -40, 7, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+  }
+
+  function drawNetwork() {
+    for (const rail of state.network.rails) {
+      ctx.strokeStyle = rail.occupied ? "#ffcf67" : "#5c6470";
+      ctx.lineWidth = rail.occupied ? 8 : 5;
+      ctx.beginPath();
+      ctx.moveTo(rail.x1, rail.y1);
+      ctx.lineTo(rail.x2, rail.y2);
+      ctx.stroke();
+    }
+    for (const node of state.network.nodes) {
+      ctx.fillStyle = node.charge === "+" ? "#ff725e" : node.charge === "-" ? "#67aaff" : "#b9bec6";
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, node.selected ? 15 : 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fff1bd";
+      ctx.lineWidth = node.selected ? 3 : 1;
+      ctx.stroke();
+      drawText(node.charge || "0", node.x, node.y, 13, "center", "#10131a", "sans-serif");
+      if (node.rail) {
+        ctx.strokeStyle = node.valid ? "#79f0b5" : "#ff7777";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(node.x, node.y);
+        ctx.lineTo(node.rail.x1, node.rail.y1);
+        ctx.stroke();
+      }
+    }
   }
 
   function drawPlayer() {
