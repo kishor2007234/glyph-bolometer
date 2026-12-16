@@ -542,6 +542,19 @@
     addButton("BACK", 540, 610, 200, 58, () => setScreen("menu"));
   }
 
+  function drawCompletionScreen() {
+    ctx.fillStyle = "#18201e";
+    ctx.fillRect(0, 0, 1280, 720);
+    drawText(`LEVEL ${state.level} COMPLETED`, 640, 260, 58, "center", "#79f0b5");
+    drawText("The monolith network has been mapped.", 640, 330, 24, "center", "#fff1bd");
+    if (state.level < 5) {
+      addButton(`CONTINUE TO LEVEL ${state.level + 1}`, 470, 410, 340, 64, () => startLevel(state.level + 1));
+    } else {
+      addButton("VIEW FINAL VICTORY", 470, 410, 340, 64, () => setScreen("victory"));
+    }
+    addButton("LEVEL SELECTION", 470, 490, 340, 58, () => setScreen("levels"));
+  }
+
   function drawPlaceholder(title, subtitle) {
     ctx.fillStyle = "#151922";
     ctx.fillRect(0, 0, 1280, 720);
@@ -554,6 +567,10 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (state.screen === "menu") drawMenu();
     else if (state.screen === "game" && state.runtime) drawGame();
+    else if (state.screen === "completed") {
+      buttons.length = 0;
+      drawCompletionScreen();
+    }
     else if (state.screen === "levels") {
       buttons.length = 0;
       drawLevelSelection();
