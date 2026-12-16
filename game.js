@@ -626,6 +626,11 @@
     if (event.key.toLowerCase() === "z") state.sensor.angle -= 0.12;
     if (event.key.toLowerCase() === "x") state.sensor.angle += 0.12;
     if (event.key.toLowerCase() === "e") linkNearestNode();
+    if (event.key === "Tab" && state.runtime) {
+      event.preventDefault();
+      state.sensor.active = (state.sensor.active + 1) % state.runtime.obelisks.length;
+      state.sensor.lock = 0;
+    }
   });
   window.addEventListener("keyup", (event) => {
     state.keys[event.key.toLowerCase()] = false;
