@@ -15,6 +15,7 @@
     hover: null,
     player: { x: 640, y: 560, radius: 18, facing: 1, walking: false },
     network: { nodes: [], rails: [], selectedNode: null },
+    sensor: { angle: -Math.PI / 2, range: 420, active: 0 },
     lastTime: performance.now()
   };
 
@@ -122,6 +123,23 @@
     ctx.arc(0, -40, 7, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+  }
+
+  function drawSensorAim(origin) {
+    if (!origin) return;
+    const endX = origin.x + Math.cos(state.sensor.angle) * state.sensor.range;
+    const endY = origin.y + Math.sin(state.sensor.angle) * state.sensor.range;
+    const gradient = ctx.createLinearGradient(origin.x, origin.y, endX, endY);
+    gradient.addColorStop(0, "rgba(137,242,220,.65)");
+    gradient.addColorStop(1, "rgba(137,242,220,0)");
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(origin.x, origin.y - 35);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+    ctx.setLineDash([]);
   }
 
   function drawNetwork() {
@@ -287,6 +305,10 @@
       state.pointer.x >= button.x && state.pointer.x <= button.x + button.w &&
       state.pointer.y >= button.y && state.pointer.y <= button.y + button.h
     ) || null;
+    if (state.screen === "game" && state.runtime) {
+      const origin = state.runtime.obelisks[state.sensor.active];
+      if (origin) state.sensor.angle = Math.atan2(state.pointer.y - (origin.y - 35), state.pointer.x - origin.x);
+    }
   });
 
   canvas.addEventListener("click", () => {
@@ -297,6 +319,8 @@
     state.keys[event.key.toLowerCase()] = true;
     if (event.key === "Escape" && state.screen === "game") setScreen("pause");
     if (event.key.toLowerCase() === "r" && state.screen === "game") startLevel(state.level);
+    if (event.key.toLowerCase() === "z") state.sensor.angle -= 0.12;
+    if (event.key.toLowerCase() === "x") state.sensor.angle += 0.12;
   });
   window.addEventListener("keyup", (event) => {
     state.keys[event.key.toLowerCase()] = false;
