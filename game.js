@@ -15,7 +15,8 @@
     hover: null,
     player: { x: 640, y: 560, radius: 18, facing: 1, walking: false },
     network: { nodes: [], rails: [], selectedNode: null },
-    sensor: { angle: -Math.PI / 2, range: 420, active: 0 },
+    sensor: { angle: -Math.PI / 2, range: 420, active: 0, lock: 0 },
+    runtime: null,
     lastTime: performance.now()
   };
 
@@ -213,6 +214,27 @@
     return false;
   }
 
+  function detectHeat(dt) {
+    if (state.screen !== "game" || !state.runtime) return;
+    const origin = state.runtime.obelisks[state.sensor.active];
+    if (!origin) return;
+    let found = false;
+    for (const source of state.runtime.sources) {
+      const dx = source.x - origin.x;
+      const dy = source.y - (origin.y - 35);
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const angleTo = Math.atan2(dy, dx);
+      let difference = Math.abs(angleTo - state.sensor.angle);
+      if (difference > Math.PI) difference = Math.PI * 2 - difference;
+      if (distance <= state.sensor.range && difference < 0.12) {
+        found = true;
+        state.sensor.lock = Math.min(1, state.sensor.lock + dt * 0.8);
+        if (state.sensor.lock >= 1) source.detected = true;
+      }
+    }
+    if (!found) state.sensor.lock = Math.max(0, state.sensor.lock - dt * 0.6);
+  }
+
   function updatePlayer(dt) {
     if (state.screen !== "game") return;
     const speed = 190 * dt;
@@ -347,6 +369,7 @@
     const dt = Math.min(0.033, (now - state.lastTime) / 1000);
     state.lastTime = now;
     updatePlayer(dt);
+    detectHeat(dt);
     draw();
     updateAndDrawAnimation(dt);
     requestAnimationFrame(loop);
