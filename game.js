@@ -75,6 +75,25 @@
         { id: "r3", x1: 480, y1: 500, x2: 480, y2: 610, occupied: false },
         { id: "r4", x1: 570, y1: 500, x2: 570, y2: 610, occupied: false }
       ]
+    },
+    4: {
+      name: "Tempest Monolith Court",
+      wind: 3,
+      time: 180,
+      sources: [{ x: 820, y: 260, detected: false }, { x: 940, y: 330, detected: false }, { x: 1080, y: 420, detected: false }, { x: 1150, y: 520, detected: false }],
+      obelisks: [{ x: 180, y: 560, active: true }, { x: 430, y: 560, active: true }, { x: 680, y: 560, active: true }],
+      nodes: [
+        { x: 300, y: 585, charge: "", target: "+", railId: "r1", rail: null, valid: false, selected: false },
+        { x: 390, y: 585, charge: "", target: "-", railId: "r2", rail: null, valid: false, selected: false },
+        { x: 480, y: 585, charge: "", target: "+", railId: "r3", rail: null, valid: false, selected: false },
+        { x: 570, y: 585, charge: "", target: "-", railId: "r4", rail: null, valid: false, selected: false }
+      ],
+      rails: [
+        { id: "r1", x1: 280, y1: 500, x2: 280, y2: 610, occupied: false },
+        { id: "r2", x1: 370, y1: 500, x2: 370, y2: 610, occupied: false },
+        { id: "r3", x1: 460, y1: 500, x2: 460, y2: 610, occupied: false },
+        { id: "r4", x1: 550, y1: 500, x2: 550, y2: 610, occupied: false }
+      ]
     }
   };
   const environment = {
