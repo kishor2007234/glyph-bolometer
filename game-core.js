@@ -22,6 +22,7 @@
   }
 
   function completeLevel(progress, levelNumber) {
+    if (!Number.isInteger(levelNumber) || levelNumber < 1 || levelNumber > 5) return;
     if (!progress.completed.includes(levelNumber)) progress.completed.push(levelNumber);
     progress.highestUnlocked = Math.max(progress.highestUnlocked, Math.min(5, levelNumber + 1));
     saveProgress(progress);
