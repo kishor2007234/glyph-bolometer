@@ -535,6 +535,17 @@
     state.toastTime = 2.2;
   }
 
+  function updateToast(dt) {
+    if (state.toastTime > 0) {
+      state.toastTime -= dt;
+      ctx.fillStyle = "rgba(12,16,21,.9)";
+      ctx.fillRect(390, 720 - 62, 500, 44);
+      ctx.strokeStyle = "#c49a61";
+      ctx.strokeRect(390, 720 - 62, 500, 44);
+      drawText(state.toast, 640, 720 - 40, 18, "center", "#fff1bd");
+    }
+  }
+
   function updateRuntime(dt) {
     if (state.screen !== "game" || !state.runtime) return;
     state.runtime.time -= dt;
@@ -781,6 +792,9 @@
   window.addEventListener("keyup", (event) => {
     state.keys[event.key.toLowerCase()] = false;
   });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.screen === "game") setScreen("pause");
+  });
 
   function loop(now) {
     const dt = Math.min(0.033, (now - state.lastTime) / 1000);
@@ -789,6 +803,7 @@
     detectHeat(dt);
     updateWind(dt);
     updateRuntime(dt);
+    updateToast(dt);
     draw();
     updateAndDrawAnimation(dt);
     requestAnimationFrame(loop);
