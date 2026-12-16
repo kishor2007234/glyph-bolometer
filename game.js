@@ -101,6 +101,23 @@
     ctx.fillRect(1050, 430, 70, 200);
   }
 
+  function drawHeatSource(source) {
+    ctx.save();
+    ctx.globalAlpha = source.detected ? 0.9 : 0.18;
+    ctx.fillStyle = source.detected ? "#ff9b45" : "#ff6a2d";
+    ctx.beginPath();
+    ctx.arc(source.x, source.y, source.detected ? 12 : 8, 0, Math.PI * 2);
+    ctx.fill();
+    if (source.detected) {
+      ctx.strokeStyle = "rgba(255,180,72,.7)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(source.x, source.y, 20 + Math.sin(state.lastTime / 100) * 4, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function drawObelisk(obelisk) {
     ctx.save();
     ctx.translate(obelisk.x, obelisk.y);
