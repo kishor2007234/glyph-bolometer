@@ -17,6 +17,19 @@
   };
 
   const buttons = [];
+  const environment = {
+    clouds: [
+      { x: 120, y: 105, speed: 5 },
+      { x: 650, y: 155, speed: 7 },
+      { x: 1050, y: 85, speed: 4 }
+    ],
+    sand: Array.from({ length: 42 }, (_, i) => ({
+      x: (i * 137) % 1280,
+      y: 380 + (i * 53) % 300,
+      size: 1 + (i % 3),
+      speed: 18 + (i % 9) * 3
+    }))
+  };
 
   function setScreen(screen) {
     state.screen = screen;
@@ -47,6 +60,44 @@
     drawText(button.label, button.x + button.w / 2, button.y + button.h / 2, 24, "center", "#fff1bd");
   }
 
+  function drawEnvironment() {
+    ctx.fillStyle = "#c7a269";
+    ctx.fillRect(0, 500, 1280, 220);
+
+    ctx.fillStyle = "#6f5540";
+    ctx.fillRect(0, 630, 1280, 90);
+    ctx.fillStyle = "#a27c50";
+    ctx.fillRect(90, 370, 210, 260);
+    ctx.fillRect(980, 330, 220, 300);
+
+    ctx.fillStyle = "#d2b17b";
+    ctx.beginPath();
+    ctx.moveTo(90, 370);
+    ctx.lineTo(195, 300);
+    ctx.lineTo(300, 370);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(980, 330);
+    ctx.lineTo(1090, 260);
+    ctx.lineTo(1200, 330);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "#7d6348";
+    ctx.lineWidth = 4;
+    for (let x = 105; x <= 285; x += 45) {
+      ctx.beginPath();
+      ctx.moveTo(x, 410);
+      ctx.lineTo(x, 620);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#15171b";
+    ctx.fillRect(170, 470, 60, 160);
+    ctx.fillRect(1050, 430, 70, 200);
+  }
+
   function drawMenu() {
     buttons.length = 0;
     const gradient = ctx.createLinearGradient(0, 0, 0, 720);
@@ -55,6 +106,7 @@
     gradient.addColorStop(1, "#d9b16f");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 1280, 720);
+    drawEnvironment();
 
     ctx.fillStyle = "rgba(25,20,19,.28)";
     ctx.beginPath();
