@@ -303,7 +303,9 @@
     drawChargeLegend();
     const instruction = state.level === 1
       ? "Aim at the glowing chamber. E near each node to set charges."
-      : "Tab to switch sensors. Map every chamber and balance all node charges.";
+      : state.level === 3
+        ? "Coordinate Tab-switched sensors; every heat source and rail must be correct."
+        : "Tab to switch sensors. Map every chamber and balance all node charges.";
     drawText(instruction, 640, 680, 18, "center", "#fff1bd");
   }
 
@@ -321,6 +323,7 @@
     drawText(`HEAT ${state.runtime.sources.filter((s) => s.detected).length}/${state.runtime.sources.length}`, 430, 36, 20, "left", "#ff9b45");
     drawText(`LINKS ${state.network.nodes.filter((n) => n.valid).length}/${state.network.nodes.length}`, 650, 36, 20, "left", "#79f0b5");
     drawText(`WIND ${state.wind.intensity}`, 865, 36, 20, "left", "#d8c59c");
+    drawText(`SENSOR ${state.sensor.active + 1}/${state.runtime.obelisks.length}`, 950, 36, 18, "left", "#8ff2dd");
     drawText(`TIME ${Math.max(0, Math.ceil(state.runtime.time))}`, 1040, 36, 20, "left", "#fff1bd");
   }
 
