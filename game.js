@@ -443,6 +443,28 @@
     buttons.forEach(drawButton);
   }
 
+  function drawLevelSelection() {
+    ctx.fillStyle = "#151922";
+    ctx.fillRect(0, 0, 1280, 720);
+    drawText("LEVEL SELECTION", 640, 70, 46, "center");
+    for (let level = 1; level <= 5; level++) {
+      const x = 85 + (level - 1) * 224;
+      const y = 230;
+      const unlocked = level <= state.progress.highestUnlocked;
+      const complete = state.progress.completed.includes(level);
+      ctx.fillStyle = unlocked ? "rgba(36,43,52,.96)" : "rgba(20,22,27,.96)";
+      ctx.strokeStyle = complete ? "#79f0b5" : unlocked ? "#c49a61" : "#555";
+      ctx.lineWidth = complete ? 4 : 2;
+      ctx.fillRect(x, y, 180, 260);
+      ctx.strokeRect(x, y, 180, 260);
+      drawText(`LEVEL ${level}`, x + 90, y + 56, 23, "center", unlocked ? "#fff1bd" : "#777");
+      drawText(unlocked ? (complete ? "COMPLETE" : "AVAILABLE") : "LOCKED", x + 90, y + 110, 18, "center", complete ? "#79f0b5" : unlocked ? "#d8c59c" : "#777");
+      if (!unlocked) drawText("X", x + 90, y + 190, 40, "center", "#777");
+      if (unlocked) addButton("ENTER", x + 25, y + 200, 130, 42, () => startLevel(level));
+    }
+    addButton("BACK", 540, 610, 200, 58, () => setScreen("menu"));
+  }
+
   function drawPlaceholder(title, subtitle) {
     ctx.fillStyle = "#151922";
     ctx.fillRect(0, 0, 1280, 720);
@@ -456,7 +478,7 @@
     if (state.screen === "menu") drawMenu();
     else if (state.screen === "levels") {
       buttons.length = 0;
-      drawPlaceholder("LEVEL SELECTION", "Five ancient chambers await");
+      drawLevelSelection();
     } else if (state.screen === "instructions") {
       buttons.length = 0;
       drawPlaceholder("INSTRUCTIONS", "A / D / W / S to move, E to interact, mouse to aim");
