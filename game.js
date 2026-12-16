@@ -94,6 +94,27 @@
         { id: "r3", x1: 460, y1: 500, x2: 460, y2: 610, occupied: false },
         { id: "r4", x1: 550, y1: 500, x2: 550, y2: 610, occupied: false }
       ]
+    },
+    5: {
+      name: "The Obelisk Crown",
+      wind: 4,
+      time: 160,
+      sources: [{ x: 800, y: 230, detected: false }, { x: 920, y: 300, detected: false }, { x: 1040, y: 390, detected: false }, { x: 1140, y: 500, detected: false }, { x: 1180, y: 290, detected: false }],
+      obelisks: [{ x: 160, y: 560, active: true }, { x: 380, y: 560, active: true }, { x: 600, y: 560, active: true }, { x: 820, y: 560, active: true }],
+      nodes: [
+        { x: 250, y: 585, charge: "", target: "+", railId: "r1", rail: null, valid: false, selected: false },
+        { x: 340, y: 585, charge: "", target: "-", railId: "r2", rail: null, valid: false, selected: false },
+        { x: 430, y: 585, charge: "", target: "+", railId: "r3", rail: null, valid: false, selected: false },
+        { x: 520, y: 585, charge: "", target: "-", railId: "r4", rail: null, valid: false, selected: false },
+        { x: 610, y: 585, charge: "", target: "+", railId: "r5", rail: null, valid: false, selected: false }
+      ],
+      rails: [
+        { id: "r1", x1: 230, y1: 500, x2: 230, y2: 610, occupied: false },
+        { id: "r2", x1: 320, y1: 500, x2: 320, y2: 610, occupied: false },
+        { id: "r3", x1: 410, y1: 500, x2: 410, y2: 610, occupied: false },
+        { id: "r4", x1: 500, y1: 500, x2: 500, y2: 610, occupied: false },
+        { id: "r5", x1: 590, y1: 500, x2: 590, y2: 610, occupied: false }
+      ]
     }
   };
   const environment = {
