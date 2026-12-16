@@ -39,6 +39,23 @@
         { id: "r1", x1: 390, y1: 510, x2: 390, y2: 610, occupied: false },
         { id: "r2", x1: 560, y1: 510, x2: 560, y2: 610, occupied: false }
       ]
+    },
+    2: {
+      name: "Twin-Chamber Gallery",
+      wind: 1,
+      time: 220,
+      sources: [{ x: 900, y: 280, detected: false }, { x: 1080, y: 390, detected: false }],
+      obelisks: [{ x: 280, y: 560, active: true }, { x: 650, y: 560, active: true }],
+      nodes: [
+        { x: 380, y: 585, charge: "", target: "+", railId: "r1", rail: null, valid: false, selected: false },
+        { x: 470, y: 585, charge: "", target: "-", railId: "r2", rail: null, valid: false, selected: false },
+        { x: 560, y: 585, charge: "", target: "+", railId: "r3", rail: null, valid: false, selected: false }
+      ],
+      rails: [
+        { id: "r1", x1: 360, y1: 500, x2: 360, y2: 610, occupied: false },
+        { id: "r2", x1: 470, y1: 500, x2: 470, y2: 610, occupied: false },
+        { id: "r3", x1: 580, y1: 500, x2: 580, y2: 610, occupied: false }
+      ]
     }
   };
   const environment = {
