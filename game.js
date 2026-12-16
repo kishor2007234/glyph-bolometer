@@ -56,6 +56,25 @@
         { id: "r2", x1: 470, y1: 500, x2: 470, y2: 610, occupied: false },
         { id: "r3", x1: 580, y1: 500, x2: 580, y2: 610, occupied: false }
       ]
+    },
+    3: {
+      name: "Deep Chamber Vault",
+      wind: 1,
+      time: 200,
+      sources: [{ x: 860, y: 250, detected: false }, { x: 1020, y: 340, detected: false }, { x: 1120, y: 480, detected: false }],
+      obelisks: [{ x: 220, y: 560, active: true }, { x: 470, y: 560, active: true }, { x: 720, y: 560, active: true }],
+      nodes: [
+        { x: 320, y: 585, charge: "", target: "+", railId: "r1", rail: null, valid: false, selected: false },
+        { x: 410, y: 585, charge: "", target: "-", railId: "r2", rail: null, valid: false, selected: false },
+        { x: 500, y: 585, charge: "", target: "+", railId: "r3", rail: null, valid: false, selected: false },
+        { x: 590, y: 585, charge: "", target: "-", railId: "r4", rail: null, valid: false, selected: false }
+      ],
+      rails: [
+        { id: "r1", x1: 300, y1: 500, x2: 300, y2: 610, occupied: false },
+        { id: "r2", x1: 390, y1: 500, x2: 390, y2: 610, occupied: false },
+        { id: "r3", x1: 480, y1: 500, x2: 480, y2: 610, occupied: false },
+        { id: "r4", x1: 570, y1: 500, x2: 570, y2: 610, occupied: false }
+      ]
     }
   };
   const environment = {
