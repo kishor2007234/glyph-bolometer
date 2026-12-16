@@ -205,6 +205,23 @@
     return Math.round(detected / state.runtime.sources.length * 100);
   }
 
+  function drawHUD() {
+    if (!state.runtime) return;
+    ctx.fillStyle = "rgba(11,15,20,.92)";
+    ctx.fillRect(0, 0, 1280, 72);
+    ctx.strokeStyle = "#806b50";
+    ctx.beginPath();
+    ctx.moveTo(0, 72);
+    ctx.lineTo(1280, 72);
+    ctx.stroke();
+    drawText(`LEVEL ${state.level}`, 28, 36, 24, "left", "#ffcf67");
+    drawText(`MAP ${heatMapPercent()}%`, 230, 36, 20, "left", "#fff1bd");
+    drawText(`HEAT ${state.runtime.sources.filter((s) => s.detected).length}/${state.runtime.sources.length}`, 430, 36, 20, "left", "#ff9b45");
+    drawText(`LINKS ${state.network.nodes.filter((n) => n.valid).length}/${state.network.nodes.length}`, 650, 36, 20, "left", "#79f0b5");
+    drawText(`WIND ${state.wind.intensity}`, 865, 36, 20, "left", "#d8c59c");
+    drawText(`TIME ${Math.max(0, Math.ceil(state.runtime.time))}`, 1040, 36, 20, "left", "#fff1bd");
+  }
+
   function drawChargeLegend() {
     ctx.fillStyle = "rgba(18,24,30,.88)";
     ctx.fillRect(1030, 90, 230, 132);
