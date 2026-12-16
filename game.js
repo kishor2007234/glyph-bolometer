@@ -189,6 +189,27 @@
     }
   }
 
+  function heatMapPercent() {
+    if (!state.runtime || state.runtime.sources.length === 0) return 0;
+    const detected = state.runtime.sources.filter((source) => source.detected).length;
+    return Math.round(detected / state.runtime.sources.length * 100);
+  }
+
+  function drawHeatMap() {
+    if (!state.runtime) return;
+    const percent = heatMapPercent();
+    ctx.fillStyle = "rgba(18,24,30,.88)";
+    ctx.fillRect(20, 90, 230, 132);
+    ctx.strokeStyle = "#806b50";
+    ctx.strokeRect(20, 90, 230, 132);
+    drawText("HEAT MAP", 42, 118, 16, "left", "#d6bd86");
+    ctx.fillStyle = "#3a4047";
+    ctx.fillRect(42, 145, 186, 16);
+    ctx.fillStyle = "#ff9b45";
+    ctx.fillRect(42, 145, 186 * percent / 100, 16);
+    drawText(`${percent}% MAPPED`, 42, 185, 20, "left", "#fff1bd");
+  }
+
   function drawPlayer() {
     const player = state.player;
     const bob = player.walking ? Math.sin(state.lastTime / 90) * 3 : 0;
