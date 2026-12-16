@@ -282,7 +282,10 @@
     drawHUD();
     drawHeatMap();
     drawChargeLegend();
-    drawText("Aim at the glowing chamber. E near each node to set charges.", 640, 680, 18, "center", "#fff1bd");
+    const instruction = state.level === 1
+      ? "Aim at the glowing chamber. E near each node to set charges."
+      : "Tab to switch sensors. Map every chamber and balance all node charges.";
+    drawText(instruction, 640, 680, 18, "center", "#fff1bd");
   }
 
   function drawHUD() {
