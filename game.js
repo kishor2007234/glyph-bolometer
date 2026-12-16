@@ -98,6 +98,26 @@
     ctx.fillRect(1050, 430, 70, 200);
   }
 
+  function updateAndDrawAnimation(dt) {
+    for (const cloud of environment.clouds) {
+      cloud.x += cloud.speed * dt;
+      if (cloud.x > 1340) cloud.x = -160;
+      ctx.fillStyle = "rgba(232,220,190,.16)";
+      ctx.beginPath();
+      ctx.arc(cloud.x, cloud.y, 38, 0, Math.PI * 2);
+      ctx.arc(cloud.x + 42, cloud.y - 8, 48, 0, Math.PI * 2);
+      ctx.arc(cloud.x + 90, cloud.y, 34, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "rgba(255,214,145,.58)";
+    for (const grain of environment.sand) {
+      grain.x += grain.speed * dt;
+      grain.y += Math.sin(state.lastTime / 800 + grain.x) * 0.08;
+      if (grain.x > 1280) grain.x = -10;
+      ctx.fillRect(grain.x, grain.y, grain.size, grain.size);
+    }
+  }
+
   function drawMenu() {
     buttons.length = 0;
     const gradient = ctx.createLinearGradient(0, 0, 0, 720);
@@ -183,8 +203,10 @@
   });
 
   function loop(now) {
+    const dt = Math.min(0.033, (now - state.lastTime) / 1000);
     state.lastTime = now;
     draw();
+    updateAndDrawAnimation(dt);
     requestAnimationFrame(loop);
   }
 
