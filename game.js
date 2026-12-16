@@ -642,6 +642,34 @@
     addButton("LEVEL SELECTION", 470, 490, 340, 58, () => setScreen("levels"));
   }
 
+  function drawFailureScreen() {
+    ctx.fillStyle = "#25191a";
+    ctx.fillRect(0, 0, 1280, 720);
+    drawText("LEVEL FAILED", 640, 250, 58, "center", "#ff7777");
+    drawText("The desert heat window has closed.", 640, 320, 24, "center", "#fff1bd");
+    addButton("RETRY", 470, 400, 340, 58, () => startLevel(state.level));
+    addButton("RESTART LEVEL 1", 470, 470, 340, 58, () => startLevel(1));
+    addButton("MAIN MENU", 470, 540, 340, 58, () => setScreen("menu"));
+  }
+
+  function drawPauseScreen() {
+    ctx.fillStyle = "rgba(10,13,18,.86)";
+    ctx.fillRect(0, 0, 1280, 720);
+    drawText("PAUSED", 640, 250, 58, "center", "#ffcf67");
+    addButton("RESUME", 470, 350, 340, 58, () => setScreen("game"));
+    addButton("RESTART", 470, 420, 340, 58, () => startLevel(state.level));
+    addButton("MAIN MENU", 470, 490, 340, 58, () => setScreen("menu"));
+  }
+
+  function drawVictoryScreen() {
+    ctx.fillStyle = "#18231f";
+    ctx.fillRect(0, 0, 1280, 720);
+    drawText("FINAL VICTORY", 640, 260, 62, "center", "#79f0b5");
+    drawText("The Crown of Obelisks burns bright once more.", 640, 330, 24, "center", "#fff1bd");
+    addButton("PLAY AGAIN", 470, 410, 340, 58, () => startLevel(1));
+    addButton("MAIN MENU", 470, 480, 340, 58, () => setScreen("menu"));
+  }
+
   function drawPlaceholder(title, subtitle) {
     ctx.fillStyle = "#151922";
     ctx.fillRect(0, 0, 1280, 720);
@@ -657,6 +685,18 @@
     else if (state.screen === "completed") {
       buttons.length = 0;
       drawCompletionScreen();
+    }
+    else if (state.screen === "failed") {
+      buttons.length = 0;
+      drawFailureScreen();
+    }
+    else if (state.screen === "pause") {
+      buttons.length = 0;
+      drawPauseScreen();
+    }
+    else if (state.screen === "victory") {
+      buttons.length = 0;
+      drawVictoryScreen();
     }
     else if (state.screen === "levels") {
       buttons.length = 0;
@@ -692,6 +732,7 @@
   window.addEventListener("keydown", (event) => {
     state.keys[event.key.toLowerCase()] = true;
     if (event.key === "Escape" && state.screen === "game") setScreen("pause");
+    else if (event.key === "Escape" && state.screen === "pause") setScreen("game");
     if (event.key.toLowerCase() === "r" && state.screen === "game") startLevel(state.level);
     if (event.key.toLowerCase() === "z") state.sensor.angle -= 0.12;
     if (event.key.toLowerCase() === "x") state.sensor.angle += 0.12;
