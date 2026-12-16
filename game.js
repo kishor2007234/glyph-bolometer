@@ -13,6 +13,8 @@
     keys: {},
     pointer: { x: 640, y: 360, down: false },
     hover: null,
+    toast: "",
+    toastTime: 0,
     player: { x: 640, y: 560, radius: 18, facing: 1, walking: false },
     network: { nodes: [], rails: [], selectedNode: null },
     sensor: { angle: -Math.PI / 2, range: 420, active: 0, lock: 0 },
@@ -256,6 +258,50 @@
     if (!found) state.sensor.lock = Math.max(0, state.sensor.lock - dt * 0.6);
   }
 
+  function validateNetwork() {
+    let validCount = 0;
+    for (const node of state.network.nodes) {
+      node.valid = !!node.rail && node.charge === node.target;
+      if (node.valid) validCount++;
+    }
+    for (const rail of state.network.rails) {
+      const onRail = state.network.nodes.filter((node) => node.rail === rail && node.charge);
+      const charges = new Set(onRail.map((node) => node.charge));
+      if (charges.size > 1) {
+        onRail.forEach((node) => { node.valid = false; });
+      }
+      rail.occupied = onRail.length > 0;
+    }
+    return validCount === state.network.nodes.length && state.network.nodes.length > 0;
+  }
+
+  function linkNearestNode() {
+    if (state.screen !== "game") return;
+    let nearestNode = null;
+    let nearestDistance = 58;
+    for (const node of state.network.nodes) {
+      const distance = Math.hypot(node.x - state.player.x, node.y - state.player.y);
+      if (distance < nearestDistance) {
+        nearestNode = node;
+        nearestDistance = distance;
+      }
+    }
+    if (!nearestNode) {
+      state.toast = "Move closer to a bolometer node.";
+      state.toastTime = 2;
+      return;
+    }
+    nearestNode.charge = nearestNode.charge === "+" ? "-" : nearestNode.charge === "-" ? "" : "+";
+    nearestNode.selected = true;
+    state.network.nodes.forEach((node) => {
+      if (node !== nearestNode) node.selected = false;
+    });
+    nearestNode.rail = state.network.rails.find((rail) => rail.id === nearestNode.railId) || null;
+    const valid = validateNetwork();
+    state.toast = valid ? "All rail links valid." : (nearestNode.valid ? "Node linked correctly." : "Invalid: charge or rail mismatch.");
+    state.toastTime = 2.2;
+  }
+
   function updatePlayer(dt) {
     if (state.screen !== "game") return;
     const speed = 190 * dt;
@@ -381,6 +427,7 @@
     if (event.key.toLowerCase() === "r" && state.screen === "game") startLevel(state.level);
     if (event.key.toLowerCase() === "z") state.sensor.angle -= 0.12;
     if (event.key.toLowerCase() === "x") state.sensor.angle += 0.12;
+    if (event.key.toLowerCase() === "e") linkNearestNode();
   });
   window.addEventListener("keyup", (event) => {
     state.keys[event.key.toLowerCase()] = false;
