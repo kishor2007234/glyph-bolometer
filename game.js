@@ -124,6 +124,24 @@
     return false;
   }
 
+  function updatePlayer(dt) {
+    if (state.screen !== "game") return;
+    const speed = 190 * dt;
+    let dx = 0;
+    let dy = 0;
+    if (state.keys.a || state.keys.arrowleft) dx -= speed;
+    if (state.keys.d || state.keys.arrowright) dx += speed;
+    if (state.keys.w || state.keys.arrowup) dy -= speed;
+    if (state.keys.s || state.keys.arrowdown) dy += speed;
+    const nextX = state.player.x + dx;
+    const nextY = state.player.y + dy;
+    if (!playerHitsSolid(nextX, state.player.y)) state.player.x = nextX;
+    if (!playerHitsSolid(state.player.x, nextY)) state.player.y = nextY;
+    state.player.walking = dx !== 0 || dy !== 0;
+    if (dx < 0) state.player.facing = -1;
+    if (dx > 0) state.player.facing = 1;
+  }
+
   function updateAndDrawAnimation(dt) {
     for (const cloud of environment.clouds) {
       cloud.x += cloud.speed * dt;
@@ -223,6 +241,8 @@
 
   window.addEventListener("keydown", (event) => {
     state.keys[event.key.toLowerCase()] = true;
+    if (event.key === "Escape" && state.screen === "game") setScreen("pause");
+    if (event.key.toLowerCase() === "r" && state.screen === "game") startLevel(state.level);
   });
   window.addEventListener("keyup", (event) => {
     state.keys[event.key.toLowerCase()] = false;
@@ -231,6 +251,7 @@
   function loop(now) {
     const dt = Math.min(0.033, (now - state.lastTime) / 1000);
     state.lastTime = now;
+    updatePlayer(dt);
     draw();
     updateAndDrawAnimation(dt);
     requestAnimationFrame(loop);
